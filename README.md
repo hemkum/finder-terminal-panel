@@ -41,16 +41,21 @@ clicking Finder brings both back.*
 
 ## Install
 
+Install the [v0.1.0 release](https://github.com/hemkum/finder-terminal-panel/releases/tag/v0.1.0).
+
 ```bash
-git clone https://github.com/hemkum/finder-terminal-panel ~/.finder-terminal-panel
+git clone --branch v0.1.0 https://github.com/hemkum/finder-terminal-panel ~/.finder-terminal-panel
 ```
+
+For the development version, omit `--branch v0.1.0`.
 
 ```bash
 ~/.finder-terminal-panel/install.sh
 ```
 
-The installer adds a Finder Quick Action and asks before adding one line to `~/.zshrc`.
-Everything else stays in the cloned folder.
+The installer builds the helper in the clone and copies the Quick Action into
+`~/Library/Services`. It asks before adding the shell hook to `~/.zshrc` and backs up
+the file if it already exists. Pass `--no-zshrc` to skip the shell change.
 
 Then right-click any folder → **Quick Actions** → **Toggle Terminal Panel**. The first
 run asks for permissions for **Finder Terminal**. Allow them all and run it again.
@@ -58,7 +63,9 @@ run asks for permissions for **Finder Terminal**. Allow them all and run it agai
 **Keyboard shortcut:** System Settings → Keyboard → Keyboard Shortcuts → Services →
 General → **Toggle Terminal Panel (Front Window)**.
 
-**Update:** `git -C ~/.finder-terminal-panel pull && ~/.finder-terminal-panel/install.sh`
+To update a release install, fetch tags and check out the desired release tag before
+rerunning the installer. To update a clone of `main`, run
+`git -C ~/.finder-terminal-panel pull && ~/.finder-terminal-panel/install.sh`.
 
 **Uninstall:** `~/.finder-terminal-panel/uninstall.sh`, then delete the folder.
 
@@ -83,6 +90,10 @@ Closing the terminal window also restores Finder.
 
 If the windows overlap after the first run, turn on **Finder Terminal** in System
 Settings → Privacy & Security → Accessibility.
+
+The panel stores the current folder in `~/.finder-follow`. The local diagnostic log
+at `~/.local/state/finder-terminal/log` can contain full folder paths. Redact personal
+paths and filenames before sharing logs in a bug report.
 
 ## Settings
 
@@ -117,3 +128,6 @@ Optional files:
 ## License
 
 [MIT](LICENSE)
+
+See [Contributing](CONTRIBUTING.md) for bug reports and pull requests, and
+[Security](SECURITY.md) for private vulnerability reports.

@@ -60,7 +60,8 @@ Runtime state: `~/.local/state/finder-terminal/` (`log`, `watcher.pid`,
 
 ## Testing
 
-No automated suite. Before claiming a change works, exercise it on a real Mac:
+CI checks syntax and scans for credentials. Before claiming a behavior change works,
+exercise it on a real Mac:
 
 - Both sync directions, Finder tab switching, special locations (Recents, AirDrop,
   Trash), and paths with spaces and unicode.

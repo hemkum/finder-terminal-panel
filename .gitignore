@@ -8,11 +8,33 @@ app/.applet-build.applescript
 # macOS
 .DS_Store
 
-# local scratch
+# local recordings and diagnostics
 *.mov
-!docs/*.mov
+*.mp4
+*.m4v
+*.webm
+*.mkv
+*.log
+*.bak-finder-terminal
+
+# local credentials and environment
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
 
 # maintainer-private AI context and tools (see AGENTS.md)
 CLAUDE.local.md
 local/
 .claude/settings.local.json
+
+# private chat archives and agent state
+.chats/
+.claude/
